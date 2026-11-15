@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>XYZ Bank Login</title>
+</head>
+<body>
+
+    <h1>XYZ Bank Login</h1>
+
+    <form th:action="@{/login}" method="post">
+
+        <label>Username:</label>
+        <input type="text" name="username" required>
+
+        <br><br>
+
+        <label>Password:</label>
+        <input type="password" name="password" required>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox" name="remember-me">
+            Remember Me
+        </label>
+
+        <br><br>
+
+        <!-- CSRF Protection -->
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <!-- Invalid credentials message -->
+    <p th:if="${param.error}" style="color:red">
+        Invalid username or password!
+    </p>
+
+    <!-- Logout message -->
+    <p th:if="${param.logout}" style="color:green">
+        Successfully logged out!
+    </p>
+
+</body>
+</html>

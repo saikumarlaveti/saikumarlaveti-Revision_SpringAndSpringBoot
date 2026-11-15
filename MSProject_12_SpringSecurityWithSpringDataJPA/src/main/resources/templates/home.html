@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>XYZ Bank Home</title>
+</head>
+<body>
+
+    <h1>Welcome to XYZ Bank</h1>
+
+    <a th:href="@{/balance}">
+        Check Balance
+    </a>
+
+    <br><br>
+
+    <a th:href="@{/offers}">
+        Show Offers
+    </a>
+
+    <br><br>
+
+    <a th:href="@{/loanApprove}">
+        Approve Loan
+    </a>
+
+    <br><br>
+<br><br><br>
+<a th:href="@{/user/register}"> Register User</a>
+    <form th:action="@{/logout}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">Logout</button>
+
+    </form>
+
+</body>
+</html>
